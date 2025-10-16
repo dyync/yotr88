@@ -2295,17 +2295,32 @@ custom_html = """
     <meta name="description" content="FREE video/image/LLM AI! No Sign-Up. No monthly subscription.">
     <meta name="keywords" content="web application, e-commerce, social media marketing, bots, data analysis, hire coder, javascript, python, react, ai, nginx, laravel, linux">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="/usr/src/app/video/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!-- Add multiple icon formats for better browser support -->
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
 
     <style>
         .gradio-container {
-            background: #0b0f19;
+            background: #2B6CB0;
             padding-bottom: 0px !important
         }
         footer {
             display: none !important;
         }
     </style>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+            link.type = 'image/x-icon';
+            link.rel = 'shortcut icon';
+            link.href = 'favicon.ico';
+            document.head.appendChild(link);
+        }, 1000);
+    });
+    </script>
 </head>
 </html>
 """
